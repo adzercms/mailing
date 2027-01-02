@@ -2,6 +2,8 @@
 
 {% block title %}{{ 'mailing.title'|trans }}{% endblock %}
 
+{% set listed = tab is null ? null : table %}
+
 {% block page %}
 {% include '@Theme/_tabs.html.twig' with {tabs: [{label: 'mailing.broadcast', href: path('admin_notices'), active: tab is null}]|merge(channels|map(item => {
     label: item.label,
